@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="rtl">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug Counter</title>
+
+    <style>
+
+        @font-face {
+            font-family: "IRANYekanX-Bold";
+            src: url(./IRANYekanX-Bold.woff);
+        }
+        @font-face {
+            font-family: "FiraCode";
+            src: url(./FiraCode-Medium.ttf);
+        }
+        * {
+            font-family: "IRANYekanX-Bold";
+            text-align: center;
+            color: rgb(233, 233, 233);
+            margin: 0 auto;
+        }
+        body {
+            user-select: none;
+            background-color: #000000;
+        }
+        header {
+            width: 70%;
+            max-width: 600px;
+            padding: 16px;
+            margin: 20px auto;
+            background-color: #111111;
+            border: 4px solid rgb(34, 34, 34);
+            border-radius: 10px;
+        }
+        header h1 {
+            font-family: "FiraCode";
+        }
+        section {
+            width: 80%;
+            max-width: 650px;
+            padding: 16px;
+            background-color: #111111;
+            border: 4px solid rgb(34, 34, 34);
+            border-radius: 10px;
+        }
+        #number {
+            display: block;
+            font-family: "FiraCode";
+            font-size: 30px;
+        }
+        button {
+            all: unset;
+            width: 37px;
+            height: 37px;
+            background-color: #202020;
+            border: 1px solid white;
+            border-radius: 4px;
+            transition: all 0.4s ease-in-out;
+            font-size: 20px;
+        }
+        button:hover {
+            cursor: pointer;
+            background-color: #404040;
+            transform: translateY(-1px);
+        }
+
+    </style>
+
+</head>
+<body>
+    
+    <header><h1>Bug Counter</h1></header>
+    
+    <section>
+
+        <span id="number">0</span>
+        <button onclick="decrease()" style="margin-left: 2px;">-</button>
+        <button onclick="increase()" style="margin-right: 2px;">+</button>
+
+        <br><br>
+
+        <h3>هر بار که به یک باگ بر خوردید روی علامت + کلیک کنید</h3>
+
+    </section>
+
+    <script>
+
+        let number = document.getElementById("number")
+
+        localNumber = localStorage.getItem("number")
+        if (localNumber != null) {
+            number.innerHTML = localNumber
+        }
+
+        let increase = ()=>{
+            newNumber = Number(number.innerHTML) + 1                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+            number.innerHTML = newNumber
+            localStorage.setItem("number", newNumber)
+        }
+
+        let decrease = ()=>{
+            let newNumber = Number(number.innerHTML) - 1
+            number.innerHTML = newNumber
+            localStorage.setItem("number", newNumber)
+            if (newNumber < 0){
+                alert("اینکار امکان پذیر نیست!")
+                newNumber = 0
+                number.innerHTML = newNumber
+                localStorage.setItem("number", newNumber);
+            }
+        }
+
+    </script>
+
+</body>
+</html>
